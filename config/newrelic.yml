@@ -162,6 +162,10 @@ common: &default_settings
     #
     ignore_errors: ActionController::RoutingError
 
+    # Unsupported HTTP methods from scanners and bad clients are not application errors.
+    ignore_classes:
+      - Grape::Exceptions::MethodNotAllowed
+
   # (Advanced) Uncomment this to ensure the cpu and memory samplers
   # won't run.  Useful when you are using the agent to monitor an
   # external resource
