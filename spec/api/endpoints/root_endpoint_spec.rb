@@ -29,4 +29,19 @@ describe Api::Endpoints::RootEndpoint do
     expect(last_response.status).to eq 302
     expect(last_response.headers['Location']).to eq '/api/teams/'
   end
+
+  context 'with an unsupported method' do
+    it 'returns a quiet 405 with an Allow header' do
+      expect(Api::Middleware.logger).not_to receive(:error)
+      post '/api'
+      expect(last_response.status).to eq 405
+      expect(last_response.headers['Allow']).to include 'GET'
+      expect(JSON.parse(last_response.body)).to eq('type' => 'method_not_allowed', 'message' => 'Method not allowed.')
+    end
+
+    it 'does not report 405 errors to New Relic' do
+      config = YAML.safe_load_file(File.expand_path('../../../config/newrelic.yml', __dir__), aliases: true)
+      expect(config['common']['error_collector']['ignore_classes']).to include 'Grape::Exceptions::MethodNotAllowed'
+    end
+  end
 end
