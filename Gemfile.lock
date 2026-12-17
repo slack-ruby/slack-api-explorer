@@ -60,6 +60,9 @@ GEM
     diff-lcs (1.6.2)
     domain_name (0.7.20261117)
     drb (2.2.3)
+    dry-configurable (1.4.1)
+      dry-core (~> 1.0)
+      zeitwerk (~> 2.6)
     dry-core (1.2.0)
       concurrent-ruby (~> 1.0)
       logger
@@ -106,12 +109,13 @@ GEM
       thor (~> 1.4)
     gli (2.22.2)
       ostruct
-    grape (2.4.0)
-      activesupport (>= 6.1)
+    grape (4.2.1)
+      activesupport (>= 8.0)
+      dry-configurable (>= 1.0)
       dry-types (>= 1.1)
-      mustermann-grape (~> 1.1.0)
-      rack (>= 2)
-      zeitwerk
+      mustermann (>= 4.0)
+      rack (>= 3.1)
+      zeitwerk (>= 2.6)
     grape-roar (0.5.0)
       grape
       multi_json
@@ -180,9 +184,7 @@ GEM
       mongoid-compatibility
     multi_json (1.21.2)
     multipart-post (2.4.1)
-    mustermann (3.1.1)
-    mustermann-grape (1.1.0)
-      mustermann (>= 1.0.0)
+    mustermann (4.0.1)
     net-http (0.10.0)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
